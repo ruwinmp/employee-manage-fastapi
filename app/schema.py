@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class Employee(BaseModel):
@@ -24,3 +24,4 @@ class EmployeeCreate(BaseModel):
 
 class EmployeeResponse(EmployeeCreate):
     id: int
+    model_config =  ConfigDict(from_attibutes=True)
